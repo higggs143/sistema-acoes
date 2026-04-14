@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.vscode/
+.idea/
+*.log
+backup/
+*.xlsx
+*.csv
+!xtb_log.csv
+.DS_Store

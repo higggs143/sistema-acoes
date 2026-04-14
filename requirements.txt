@@ -1,0 +1,7 @@
+yfinance
+pandas
+numpy
+anthropic
+python-dotenv
+schedule
+requests

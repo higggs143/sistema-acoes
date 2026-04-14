@@ -1,0 +1,2 @@
+# requirements fix para adicionar numpy
+numpy
