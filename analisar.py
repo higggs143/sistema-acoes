@@ -38,19 +38,20 @@ acoes = [
     "JNJ", "PFE", "UNH", "ABBV", "LLY", "XOM", "CVX", "JPM", "BRK-B", "V",
     "COST", "MCD", "NKE", "MA", "BAC", "WMT", "PG", "KO", "PEP",
     "ADBE", "CRM", "AMD", "AVGO", "CAT", "DE", "HON", "GE", 
-    "GS", "LMT", "RTX", "TSLA", "DIS", "NFLX"
+    "GS", "LMT", "RTX", "TSLA", "DIS", "NFLX",
+    "MC.PA", "SAP.DE", "NOVO-B.CO"
 ]
-etfs_cripto = ["SPY", "QQQ", "VTI", "GLD", "IAU", "SLV", "USO", "BTC-USD", "ETH-USD"]
+etfs_cripto = ["SXR8.DE", "EQAC.DE", "4GLD.DE", "BTC-USD", "ETH-USD", "SOL-USD"]
 
 # Mapeamento de Setores (Fase 3)
 SETORES_ATV = {
-    "Tecnologia": ["AAPL", "MSFT", "NVDA", "META", "GOOGL", "TSM", "ASML", "ADBE", "AMD", "AVGO", "CRM"],
-    "Saude": ["JNJ", "PFE", "UNH", "ABBV", "LLY"],
+    "Tecnologia": ["AAPL", "MSFT", "NVDA", "META", "GOOGL", "TSM", "ASML", "ADBE", "AMD", "AVGO", "CRM", "SAP.DE"],
+    "Saude": ["JNJ", "PFE", "UNH", "ABBV", "LLY", "NOVO-B.CO"],
     "Financas": ["JPM", "BAC", "GS", "V", "MA", "BRK-B"],
-    "Consumo": ["WMT", "COST", "PG", "KO", "PEP", "MCD", "NKE"],
+    "Consumo/Luxo": ["WMT", "COST", "PG", "KO", "PEP", "MCD", "NKE", "MC.PA"],
     "Industria/Energia": ["XOM", "CVX", "CAT", "DE", "HON", "GE", "LMT", "RTX"],
     "Entretenimento/Auto": ["TSLA", "DIS", "NFLX"],
-    "Cripto/ETFs": ["BTC-USD", "ETH-USD", "SPY", "QQQ", "VTI", "GLD", "IAU", "SLV", "USO"]
+    "Cripto/ETFs": ["BTC-USD", "ETH-USD", "SOL-USD", "SXR8.DE", "EQAC.DE", "4GLD.DE"]
 }
 
 def obter_setor(simbolo):
@@ -1066,10 +1067,14 @@ print("=" * 55)
 
 if novos_comprar:
     logging.info("\nA enviar oportunidades de compra...")
+    # Ordenar por score combinado (Maior primeiro)
+    novos_comprar.sort(key=lambda x: x["score_combinado"], reverse=True)
     enviar_telegram_lista(novos_comprar, gerar_mensagem_compras)
 
 if novos_vender:
     logging.info("\nA enviar sinais de venda...")
+    # Ordenar por RSI (Maior primeiro) ou Score Combinado
+    novos_vender.sort(key=lambda x: x["rsi"], reverse=True)
     enviar_telegram_lista(novos_vender, gerar_mensagem_vendas)
 
 enviar_telegram_especial(resultados)
